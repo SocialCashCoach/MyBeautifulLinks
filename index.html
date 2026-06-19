@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dixii | It’s a Beautiful Life</title>
+  <meta name="description" content="Dixii link hub for business tools, curated finds, travel resets, and the It’s a Beautiful Life ecosystem." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #fff8f2;
+      --cream: #fff1e8;
+      --blush: #f7d8d4;
+      --rose: #c78983;
+      --rose-muted: #9f6b68;
+      --warm-gray: #6f5d58;
+      --ink: #302321;
+      --soft-ink: #59433f;
+      --cherry: #9d001b;
+      --cherry-2: #d60b37;
+      --cherry-3: #ff5e7b;
+      --wine: #40000d;
+      --burgundy: #1f0208;
+      --shadow: 0 26px 80px rgba(80, 18, 25, 0.14);
+      --shadow-soft: 0 14px 45px rgba(80, 18, 25, 0.10);
+      --radius-xl: 36px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --container: 680px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 2%, rgba(255, 235, 232, 0.96) 0 21%, transparent 42%),
+        radial-gradient(circle at 95% 0%, rgba(255, 194, 205, 0.46) 0 18%, transparent 42%),
+        radial-gradient(circle at 50% 94%, rgba(255, 219, 212, 0.62) 0 15%, transparent 38%),
+        linear-gradient(135deg, #fff9f2 0%, #f8ded8 52%, #fff5ed 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.15;
+      background-image:
+        linear-gradient(rgba(105, 64, 54, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(105, 64, 54, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.62), transparent 72%);
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(var(--container), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 44px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px 10px 10px;
+      border-radius: 999px;
+      background: rgba(255, 246, 239, 0.72);
+      border: 1px solid rgba(88, 43, 41, 0.08);
+      box-shadow: 0 14px 42px rgba(80, 18, 25, 0.09);
+      backdrop-filter: blur(18px);
+    }
+
+    .seal {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 28% 12%, rgba(255,255,255,0.96) 0 8%, rgba(255,217,224,0.34) 9% 18%, transparent 32%),
+        radial-gradient(ellipse at 76% 22%, rgba(255,187,201,0.72) 0 11%, transparent 24%),
+        linear-gradient(180deg, #ff7f99 0%, #ed1f4c 24%, #a60022 61%, #3c000b 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.76),
+        inset 0 12px 20px rgba(255,198,210,0.22),
+        inset 0 -16px 24px rgba(30,0,7,0.55),
+        0 14px 34px rgba(153,0,27,0.24);
+      color: #fff;
+      text-shadow: 0 1px 0 rgba(63,0,11,0.54), 0 0 14px rgba(255,237,240,0.34);
+      font-family: "Playfair Display", serif;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .seal::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 5px;
+      height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0.22) 58%, transparent 100%);
+      opacity: 0.82;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.02;
+    }
+
+    .brand-small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: none;
+      color: rgba(89, 67, 63, 0.70);
+      white-space: nowrap;
+    }
+
+    .brand-large {
+      display: block;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      color: var(--wine);
+    }
+
+    .brand-love {
+      display: block;
+      margin-top: 2px;
+      color: rgba(89, 67, 63, 0.58);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 13px;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -0.02em;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 18px 0 20px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border: 1px solid rgba(96, 42, 40, 0.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.58);
+      box-shadow: 0 12px 40px rgba(70, 19, 21, 0.08);
+      color: var(--rose-muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ff8ba0, #a70021);
+      box-shadow: 0 0 0 6px rgba(157,0,27,0.08);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      letter-spacing: -0.055em;
+      line-height: 0.94;
+      color: var(--ink);
+    }
+
+    h1 {
+      margin: 16px auto 0;
+      max-width: 630px;
+      font-size: clamp(46px, 15vw, 82px);
+    }
+
+    .serif-soft {
+      color: rgba(48,35,33,0.84);
+      text-shadow: 0 2px 0 rgba(255,255,255,0.75);
+    }
+
+    .wet-word {
+      position: relative;
+      display: inline-block;
+      font-family: "Inter", system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.085em;
+      line-height: 0.82;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-image:
+        radial-gradient(ellipse at 24% 9%, rgba(255,255,255,0.98) 0 4%, transparent 12%),
+        radial-gradient(ellipse at 74% 16%, rgba(255,255,255,0.55) 0 5%, transparent 13%),
+        linear-gradient(90deg, #68000f 0%, #c1002c 19%, #ff5474 41%, #a70021 64%, #fb7892 82%, #7a0018 100%);
+      text-shadow:
+        0 2px 0 rgba(255,255,255,0.32),
+        0 8px 12px rgba(85,0,15,0.20),
+        0 18px 38px rgba(122,0,24,0.28);
+      filter: drop-shadow(0 2px 1px rgba(255,255,255,0.30)) drop-shadow(0 12px 22px rgba(121,0,24,0.18));
+    }
+
+    .wet-word::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.95) 0 8%, rgba(255,255,255,0.12) 22%, transparent 42%);
+      transform: translateY(-2px);
+      opacity: 0.95;
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      max-width: 520px;
+      margin: 18px auto 0;
+      color: var(--soft-ink);
+      font-size: 16px;
+      line-height: 1.62;
+      letter-spacing: -0.02em;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 22px 0 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      transition: transform 220ms cubic-bezier(.2,.9,.24,1.2), box-shadow 220ms ease, filter 220ms ease, background-position 520ms ease;
+      white-space: normal;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transform: translateZ(0);
+    }
+
+    .btn-cherry {
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 232, 235, 0.42);
+      background:
+        radial-gradient(ellipse at 24% 9%, rgba(255,255,255,0.95) 0 7%, rgba(255,220,226,0.28) 8% 16%, transparent 28%),
+        radial-gradient(ellipse at 78% 19%, rgba(255,197,207,0.72) 0 8%, transparent 21%),
+        radial-gradient(ellipse at 50% 112%, rgba(32,0,8,0.86) 0 19%, transparent 43%),
+        linear-gradient(180deg, #ff7f99 0%, #ed1f4c 24%, #a60022 61%, #3c000b 100%);
+      background-size: 150% 150%, 120% 120%, 100% 100%, 100% 100%;
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.72),
+        inset 0 12px 22px rgba(255,190,202,0.20),
+        inset 0 -16px 26px rgba(35,0,8,0.54),
+        0 18px 38px rgba(143,0,28,0.25),
+        0 3px 0 rgba(75,0,13,0.18);
+      text-shadow: 0 1px 0 rgba(63,0,11,0.48), 0 0 18px rgba(255,237,240,0.28);
+    }
+
+    .btn-cherry,
+    .btn-cherry:link,
+    .btn-cherry:visited,
+    .btn-cherry:hover,
+    .btn-cherry:active,
+    .btn-cherry *,
+    .tab.active,
+    .tab.active *,
+    .link-card.primary,
+    .link-card.primary * {
+      color: #ffffff !important;
+    }
+
+    .btn-cherry::before,
+    .link-card.primary::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      right: 9px;
+      top: 5px;
+      height: 43%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.86), rgba(255,255,255,0.18) 54%, transparent 100%);
+      transform: translateY(-1px) scaleX(0.94);
+      opacity: 0.72;
+      pointer-events: none;
+      transition: transform 320ms cubic-bezier(.2,.9,.24,1.3), opacity 220ms ease;
+    }
+
+    .btn-cherry::after,
+    .link-card.primary::after {
+      content: "";
+      position: absolute;
+      top: -32%;
+      bottom: -38%;
+      left: -68%;
+      width: 58%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.46), rgba(255,223,230,0.22), transparent);
+      transform: translateX(0) rotate(14deg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 620ms cubic-bezier(.16,1,.3,1), opacity 240ms ease;
+    }
+
+    .btn-cherry:hover,
+    .link-card.primary:hover {
+      animation: cherryJelly 680ms cubic-bezier(.19,1,.22,1) both;
+      filter: saturate(1.12) contrast(1.04);
+      background-position: 66% 28%, 38% 10%, 50% 100%, 50% 50%;
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.82),
+        inset 0 14px 26px rgba(255,203,213,0.24),
+        inset 0 -20px 30px rgba(27,0,7,0.58),
+        0 24px 58px rgba(143,0,28,0.34),
+        0 8px 22px rgba(255,88,119,0.16);
+    }
+
+    .btn-cherry:hover::before,
+    .link-card.primary:hover::before {
+      transform: translateY(2px) scaleX(1.04);
+      opacity: 0.92;
+    }
+
+    .btn-cherry:hover::after,
+    .link-card.primary:hover::after {
+      transform: translateX(330%) rotate(14deg);
+      opacity: 0.84;
+    }
+
+    @keyframes cherryJelly {
+      0% { transform: translateY(0) scale(1, 1); }
+      34% { transform: translateY(-4px) scale(1.035, .965); }
+      58% { transform: translateY(-3px) scale(.985, 1.035); }
+      78% { transform: translateY(-3px) scale(1.018, .992); }
+      100% { transform: translateY(-3px) scale(1.01, 1.01); }
+    }
+
+    .btn-soft {
+      color: var(--wine);
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(99, 43, 42, 0.12);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 24px 0 14px;
+      padding: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.56);
+      border: 1px solid rgba(99, 43, 42, 0.10);
+      box-shadow: 0 14px 38px rgba(80,18,25,0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .tab {
+      min-height: 40px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(89,67,63,0.78);
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+      transition: 180ms ease;
+    }
+
+    .tab.active {
+      background:
+        radial-gradient(ellipse at 24% 9%, rgba(255,255,255,0.95) 0 7%, rgba(255,220,226,0.28) 8% 16%, transparent 28%),
+        linear-gradient(180deg, #ff7f99 0%, #ed1f4c 24%, #a60022 61%, #3c000b 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.72),
+        inset 0 -14px 24px rgba(35,0,8,0.46),
+        0 10px 24px rgba(143,0,28,0.18);
+    }
+
+    .link-stack {
+      display: grid;
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .link-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 13px;
+      align-items: center;
+      min-height: 78px;
+      padding: 14px 15px;
+      border-radius: 24px;
+      border: 1px solid rgba(104, 47, 42, 0.12);
+      background:
+        linear-gradient(155deg, rgba(255,255,255,0.72), rgba(255,242,235,0.48)),
+        radial-gradient(circle at 20% 0%, rgba(255,255,255,0.7), transparent 34%);
+      box-shadow: 0 14px 42px rgba(80,18,25,0.09);
+      transition: transform 180ms ease, box-shadow 180ms ease, border 180ms ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(157,0,27,0.18);
+      box-shadow: 0 22px 58px rgba(88, 18, 22, 0.14);
+    }
+
+    .link-card.primary {
+      border: 1px solid rgba(255, 232, 235, 0.42);
+      background:
+        radial-gradient(ellipse at 24% 9%, rgba(255,255,255,0.95) 0 7%, rgba(255,220,226,0.28) 8% 16%, transparent 28%),
+        radial-gradient(ellipse at 78% 19%, rgba(255,197,207,0.72) 0 8%, transparent 21%),
+        radial-gradient(ellipse at 50% 112%, rgba(32,0,8,0.86) 0 19%, transparent 43%),
+        linear-gradient(180deg, #ff7f99 0%, #ed1f4c 24%, #a60022 61%, #3c000b 100%);
+      background-size: 150% 150%, 120% 120%, 100% 100%, 100% 100%;
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,0.72),
+        inset 0 12px 22px rgba(255,190,202,0.20),
+        inset 0 -16px 26px rgba(35,0,8,0.54),
+        0 18px 38px rgba(143,0,28,0.25);
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: var(--wine);
+      background: rgba(255,255,255,0.70);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85);
+      z-index: 1;
+    }
+
+    .primary .icon {
+      color: #fff;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+
+    .link-copy {
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .link-copy strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+    }
+
+    .link-copy span {
+      display: block;
+      margin-top: 4px;
+      color: var(--warm-gray);
+      font-size: 13px;
+      line-height: 1.38;
+    }
+
+    .primary .link-copy span {
+      color: rgba(255,248,242,0.82);
+    }
+
+    .arrow {
+      z-index: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--wine);
+      background: rgba(255,255,255,0.64);
+      font-weight: 900;
+      transition: 180ms ease;
+    }
+
+    .primary .arrow {
+      color: #fff;
+      background: rgba(255,255,255,0.16);
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(2px);
+    }
+
+    .email-card {
+      margin-top: 18px;
+      padding: 22px;
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255,112,136,0.22), transparent 35%),
+        linear-gradient(145deg, rgba(255,255,255,0.76), rgba(255,245,239,0.56));
+      border: 1px solid rgba(104, 47, 42, 0.12);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .email-card h2 {
+      font-size: clamp(32px, 8vw, 52px);
+    }
+
+    .email-card p {
+      margin: 10px auto 18px;
+      max-width: 420px;
+      color: var(--soft-ink);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .footer {
+      padding: 22px 0 0;
+      text-align: center;
+      color: rgba(89,67,63,0.76);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .waitlist-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(31, 2, 8, 0.42);
+      backdrop-filter: blur(16px);
+    }
+
+    .waitlist-modal.show { display: flex; }
+
+    .waitlist-card {
+      width: min(520px, 100%);
+      position: relative;
+      padding: 30px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 232, 235, 0.36);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(255, 210, 219, 0.36), transparent 42%),
+        linear-gradient(145deg, rgba(255,248,242,0.96), rgba(255,239,232,0.92));
+      box-shadow: 0 34px 90px rgba(31, 2, 8, 0.34);
+      text-align: center;
+    }
+
+    .waitlist-card h3 {
+      font-size: clamp(34px, 7vw, 56px);
+      line-height: .92;
+      margin: 8px 0 14px;
+    }
+
+    .waitlist-card p {
+      margin: 0 auto 22px;
+      max-width: 390px;
+      color: var(--soft-ink);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .waitlist-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 43, 42, 0.14);
+      background: rgba(255,255,255,0.62);
+      color: var(--wine);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .footer-love {
+      display: block;
+      margin-bottom: 5px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 18px;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: -0.03em;
+      color: var(--wine);
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 540px) {
+      .page { width: min(100% - 22px, var(--container)); padding-top: 16px; }
+      .brand-mark { width: 100%; justify-content: flex-start; }
+      .brand-copy { min-width: 0; }
+      .brand-small { white-space: normal; line-height: 1.1; }
+      .brand-large { font-size: clamp(18px, 5.6vw, 21px); line-height: .96; }
+      .brand-love { font-size: 12px; }
+      .hero { padding-top: 12px; }
+      h1 { font-size: clamp(44px, 16vw, 68px); }
+      .hero-copy { font-size: 15px; }
+      .quick-actions { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: repeat(2, 1fr); border-radius: 24px; }
+      .link-card {
+        grid-template-columns: 40px 1fr auto;
+        gap: 11px;
+        min-height: 76px;
+        padding: 13px;
+        border-radius: 22px;
+      }
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+      }
+      .link-copy strong { font-size: 14px; }
+      .link-copy span { font-size: 12px; }
+      .btn { width: 100%; }
+      .email-card { padding: 20px; }
+      .waitlist-card { padding: 28px 20px 24px; }
+    }
+
+    @media (max-width: 380px) {
+      .seal {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+        font-size: 21px;
+      }
+      .brand-mark { gap: 9px; padding: 9px; }
+      .link-card { grid-template-columns: 38px 1fr; }
+      .arrow { display: none; }
+      .tabs { gap: 6px; padding: 6px; }
+      .tab { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <a class="brand-mark" href="#top" aria-label="Dixii link hub">
+        <span class="seal">B</span>
+        <span class="brand-copy">
+          <span class="brand-small">Dixii presents</span>
+          <span class="brand-large">It’s a Beautiful Life</span>
+        </span>
+      </a>
+    </div>
+
+    <section class="hero" id="top">
+      <div class="kicker"><span class="dot"></span> Dixii’s beautiful-life hub</div>
+      <h1>
+        <span class="serif-soft">It’s a</span><br />
+        <span class="wet-word" data-text="BEAUTIFUL LIFE.">BEAUTIFUL LIFE.</span>
+      </h1>
+      <p class="hero-copy">
+        Start where life gets clearer: business tools, curated finds, travel resets, and the next Dixii drop, all in one place.
+      </p>
+      <div class="quick-actions">
+        <a class="btn btn-cherry" href="https://socialcashcoach.github.io/AccessTheBusinessStarterCollection/" target="_blank" rel="noopener noreferrer">Start with the $25 Business Collection</a>
+        <a class="btn btn-soft js-waitlist-trigger" href="#email-list">Join The Beautiful List</a>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Filter links">
+      <button class="tab active" type="button" data-filter="all">All</button>
+      <button class="tab" type="button" data-filter="business">Business</button>
+      <button class="tab" type="button" data-filter="shop">Shop</button>
+      <button class="tab" type="button" data-filter="social">Social</button>
+    </nav>
+
+    <section class="link-stack" id="links" aria-label="Dixii links">
+      <a class="link-card primary" data-category="business" href="https://socialcashcoach.github.io/AccessTheBusinessStarterCollection/" target="_blank" rel="noopener noreferrer">
+        <span class="icon">$25</span>
+        <span class="link-copy"><strong>Start with The Business Starter Collection™</strong><span>Get the $25 business bundle organized by clear starting paths.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card js-waitlist-trigger" data-category="business" href="#email-list" id="email-list">
+        <span class="icon">✉</span>
+        <span class="link-copy"><strong>Join The Beautiful List</strong><span>Get updates, resources, drops, and business notes from Dixii.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="social" href="https://www.tiktok.com/@dear.dixii" target="_blank" rel="noopener noreferrer">
+        <span class="icon">TT</span>
+        <span class="link-copy"><strong>Watch Dixii on TikTok</strong><span>Tap the bell for posts, lives, product finds, and business walkthroughs.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="social" href="https://www.instagram.com/deardixii/" target="_blank" rel="noopener noreferrer">
+        <span class="icon">IG</span>
+        <span class="link-copy"><strong>Follow Dixii on Instagram</strong><span>For daily visuals, updates, and build-your-beautiful-life inspiration.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="social" href="https://www.youtube.com/channel/UCydxPSyR5viXxBDH8Lr7C-w" target="_blank" rel="noopener noreferrer">
+        <span class="icon">YT</span>
+        <span class="link-copy"><strong>Subscribe on YouTube</strong><span>Watch longer guides, replays, and future business breakdowns.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="social" href="https://www.facebook.com/profile.php?id=61579839450847" target="_blank" rel="noopener noreferrer">
+        <span class="icon">FB</span>
+        <span class="link-copy"><strong>Follow the Facebook Page</strong><span>Stay close to updates, drops, and community posts.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="shop" href="https://a.co/d/02QxKgbN" target="_blank" rel="noopener noreferrer">
+        <span class="icon">A</span>
+        <span class="link-copy"><strong>Shop Dixii’s Amazon Finds</strong><span>Curated items for home, routine, beauty, and your everyday setup.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="shop" href="https://walmrt.us/4xIuwmg" target="_blank" rel="noopener noreferrer">
+        <span class="icon">W</span>
+        <span class="link-copy"><strong>Shop Dixii’s Walmart Picks</strong><span>Affordable finds for your home, routine, beauty, and comfort.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="shop" href="https://expedia.com/shop/deardixii" target="_blank" rel="noopener noreferrer">
+        <span class="icon">✈</span>
+        <span class="link-copy"><strong>Plan a Trip With Dixii’s Expedia Travel Shop</strong><span>Browse travel options for your next reset, staycation, or getaway.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="shop" href="https://comfrt.com/DIXII1" target="_blank" rel="noopener noreferrer">
+        <span class="icon">C</span>
+        <span class="link-copy"><strong>Shop Comfort</strong><span>Soft comfort pieces for slow mornings, errands, and reset days.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="shop" href="https://godsloveovercomes.com/DIXII1" target="_blank" rel="noopener noreferrer">
+        <span class="icon">G</span>
+        <span class="link-copy"><strong>Shop Glo</strong><span>Explore faith-forward pieces and meaningful everyday wear.</span></span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="link-card" data-category="business" href="https://account.beacons.ai/signup?c=dear.dixii&amp;utm_medium=lib_referral_program&amp;utm_campaign=dear.dixii" target="_blank" rel="noopener noreferrer">
+        <span class="icon">B</span>
+        <span class="link-copy"><strong>Create Your Own Link Hub with Beacons</strong><span>Start your own creator page with Dixii’s referral link.</span></span>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <section class="email-card" aria-label="Join The Beautiful List">
+      <span class="kicker"><span class="dot"></span> Stay close</span>
+      <h2>Join The Beautiful List.</h2>
+      <p>Get business notes, curated finds, and new drops before they hit the feed.</p>
+      <a class="btn btn-cherry js-waitlist-trigger" href="#email-list">Join The Beautiful List</a>
+    </section>
+
+    <footer class="footer">
+      <span class="footer-love">Dixii</span>
+      It’s a beautiful life when your next step is clear.
+    </footer>
+  </main>
+
+  <div class="waitlist-modal" id="waitlistModal" role="dialog" aria-modal="true" aria-labelledby="waitlistTitle" aria-hidden="true">
+    <div class="waitlist-card">
+      <button class="waitlist-close" id="waitlistClose" type="button" aria-label="Close waitlist popup">×</button>
+      <span class="kicker"><span class="dot"></span> The Beautiful List</span>
+      <h3 id="waitlistTitle">Join the waiting list.</h3>
+      <p>The Beautiful List is still on waitlist mode. DM me on TikTok and I’ll add you to the waiting list until the sign-up page is live.</p>
+      <a class="btn btn-cherry" href="https://www.tiktok.com/@dear.dixii" target="_blank" rel="noopener noreferrer">DM to Join Waitlist</a>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.querySelectorAll(".link-card");
+    const waitlistTriggers = document.querySelectorAll(".js-waitlist-trigger");
+    const waitlistModal = document.getElementById("waitlistModal");
+    const waitlistClose = document.getElementById("waitlistClose");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+
+        tabs.forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+
+        cards.forEach(card => {
+          const show = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    function openWaitlist(event) {
+      event.preventDefault();
+      waitlistModal.classList.add("show");
+      waitlistModal.setAttribute("aria-hidden", "false");
+      waitlistClose.focus();
+    }
+
+    function closeWaitlist() {
+      waitlistModal.classList.remove("show");
+      waitlistModal.setAttribute("aria-hidden", "true");
+    }
+
+    waitlistTriggers.forEach(trigger => {
+      trigger.addEventListener("click", openWaitlist);
+    });
+
+    waitlistClose.addEventListener("click", closeWaitlist);
+    waitlistModal.addEventListener("click", event => {
+      if (event.target === waitlistModal) closeWaitlist();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && waitlistModal.classList.contains("show")) closeWaitlist();
+    });
+  </script>
+</body>
+</html>
